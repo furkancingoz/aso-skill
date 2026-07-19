@@ -58,7 +58,7 @@
 | **Playwright MCP** | App Store scraping, screenshot preview | P0 |
 | **Perplexity MCP** | Deep market research | P2 |
 | **Firecrawl MCP** | Competitor website analizi | P2 |
-| **[AppNiche MCP](https://getappniche.com/docs/api-and-mcp)** | iOS revenue/download estimates, keyword metrics, reviews | P2 |
+| **AppNiche MCP** | iOS revenue/download estimates, keyword metrics, reviews | P2 |
 
 ---
 
@@ -168,7 +168,7 @@ Action Items:
 - Mobile Action API (rankings)
 - App Annie (if available)
 - SensorTower (scraping fallback)
-- [AppNiche API/MCP](https://getappniche.com/docs/api-and-mcp) (iOS app intelligence, revenue estimates, keyword metrics)
+- AppNiche API/MCP (iOS app intelligence, revenue estimates, keyword metrics)
 
 ### Notifications
 - Slack webhook
