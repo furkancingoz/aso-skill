@@ -17,10 +17,10 @@
 
 | Agent | Amaç | Model | Öncelik |
 |-------|------|-------|---------|
-| `aso-competitor-spy.md` | Rakip takibi, değişiklik algılama | Haiku | P1 |
+| `aso-competitor-spy.md` | Rakip takibi, değişiklik algılama | Haiku | ~~P1~~ → `/aso-watch` komutu olarak yapıldı |
 | `aso-ab-test.md` | A/B test planı oluşturma | Sonnet | P2 |
-| `aso-keyword-ranker.md` | Keyword sıralama tahmini | Sonnet | P1 |
-| `aso-review-responder.md` | Otomatik review yanıtları | Haiku | P0 |
+| `aso-keyword-ranker.md` | Keyword sıralama tahmini | Sonnet | ~~P1~~ → `/aso-rank` komutu olarak yapıldı |
+| `aso-review-responder.md` | Otomatik review yanıtları | Haiku | ✅ Yapıldı (2026-07) |
 | `aso-trend-analyzer.md` | Kategori trend analizi | Opus | P2 |
 
 ---
@@ -186,7 +186,7 @@ Action Items:
 ## 9. Öncelik Sırası
 
 ### P0 - Hemen Yapılabilir
-1. `/aso-watch` (rakip izleme) - Playwright + cron
+1. ~~`/aso-watch` (rakip izleme)~~ ✅ v1 iTunes API ile yapıldı (2026-07); Playwright scraping v2'de
 2. ~~Review sentiment analysis~~ ✅ `/aso-manage reviews --sentiment` (2026-07)
 3. ~~Keyword ranking tracker~~ ✅ `/aso-rank` (2026-07)
 
@@ -195,6 +195,9 @@ Action Items:
 - ✅ Review sentiment analysis — `/aso-manage reviews --sentiment`
 - ✅ Apple Search Ads entegrasyonu — gerçek keyword volume verisi (`lib/searchads_api.py`)
 - ✅ `/aso-pages` — Custom Product Pages + In-App Events (roadmap dışı ek)
+- ✅ `/aso-watch` v1 — rakip metadata izleme + diff (`lib/competitor_watch.py`)
+- ✅ `aso-review-responder` agent (Haiku)
+- ✅ `tests/` — 34 offline unit test (keyword engine, rank tracker, competitor watch)
 
 ### P1 - Kısa Vadede
 4. A/B test generator
