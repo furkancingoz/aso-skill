@@ -545,6 +545,58 @@ class ASCClient:
         except APIError:
             return None
 
+    # =========================================================================
+    # Customer Reviews
+    # =========================================================================
+
+    def list_customer_reviews(
+        self,
+        app_id: str,
+        limit: int = 50,
+        sort: str = "-createdDate",
+        territory: str = None,
+    ) -> List[Dict[str, Any]]:
+        """List customer reviews for an app.
+
+        Args:
+            app_id: App Store Connect app ID
+            limit: max reviews (1-200)
+            sort: -createdDate (newest), createdDate, rating, -rating
+            territory: optional storefront filter (e.g. "USA", "TUR")
+        """
+        endpoint = (
+            f"apps/{app_id}/customerReviews"
+            f"?limit={min(limit, 200)}&sort={sort}"
+            f"&include=response"
+        )
+        if territory:
+            endpoint += f"&filter[territory]={territory}"
+        response = self._request("GET", endpoint)
+        return response.get("data", [])
+
+    def get_review_response(self, review_id: str) -> Optional[Dict[str, Any]]:
+        """Get the developer response for a review, if any."""
+        try:
+            response = self._request("GET", f"customerReviews/{review_id}/response")
+            return response.get("data")
+        except APIError:
+            return None
+
+    def create_review_response(self, review_id: str, response_body: str) -> Dict[str, Any]:
+        """Create (or replace) the developer response to a customer review."""
+        data = {
+            "data": {
+                "type": "customerReviewResponses",
+                "attributes": {"responseBody": response_body},
+                "relationships": {
+                    "review": {
+                        "data": {"type": "customerReviews", "id": review_id}
+                    }
+                }
+            }
+        }
+        return self._request("POST", "customerReviewResponses", data)
+
 
 class IrisClient:
     """App Store Connect iris API client using web session authentication."""

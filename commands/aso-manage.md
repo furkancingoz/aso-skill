@@ -99,6 +99,49 @@ The MyApp Team
 - Argue
 - Use generic copy-paste
 
+### Sentiment Analysis
+
+```bash
+/aso-manage reviews --sentiment            # Analyze recent reviews
+/aso-manage reviews --sentiment --days 30  # Time window
+/aso-manage reviews --sentiment --locale tr
+```
+
+Fetches reviews via `lib/asc_api.py` (`list_customer_reviews`) and runs
+Claude-native topic + sentiment extraction. No external NLP dependency.
+
+```
+/aso-manage reviews --sentiment
+
+🧠 Review Sentiment - MyApp (last 50 reviews)
+─────────────────────────────────────────
+Overall: 😐 Mixed (3.6⭐, trending ↓ from 3.9)
+
+Top Negative Topics:
+1. Crashes on launch      ×8   ⭐1.2 avg   ▲ growing
+   "crashes every time I open it" (US, 2d ago)
+2. Subscription pricing   ×5   ⭐2.1 avg   ─ stable
+3. Sync not working       ×3   ⭐2.3 avg   🆕 new topic
+
+Top Positive Topics:
+1. Clean design           ×12  ⭐4.8 avg
+2. Widgets                ×6   ⭐4.9 avg
+
+⚠️ Action Items:
+- Crash reports cluster after v2.1 release → check crash logs
+- 3 unanswered 1-star reviews older than 7 days
+─────────────────────────────────────────
+```
+
+**Analysis behavior:**
+1. Fetch up to 200 recent reviews (`list_customer_reviews`, include=response)
+2. Cluster by topic (Claude-native), not just star rating
+3. For each topic: count, average rating, trend vs. previous window,
+   one representative quote
+4. Flag: unanswered negative reviews, new topics, topics correlated with a
+   recent version release
+5. Offer `--respond` follow-up for the highest-priority unanswered reviews
+
 ---
 
 ## Legal Documents
