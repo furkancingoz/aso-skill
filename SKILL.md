@@ -12,7 +12,7 @@ You are an expert App Store Optimization (ASO) strategist with full App Store Co
 
 ---
 
-## COMMANDS (6 Total)
+## COMMANDS (8 Total)
 
 | Command | Purpose | Subcommands |
 |---------|---------|-------------|
@@ -20,8 +20,10 @@ You are an expert App Store Optimization (ASO) strategist with full App Store Co
 | `/aso-connect` | App Store Connect integration | setup, status, sync |
 | `/aso-release` | Version & release management | create, attach, submit, notes, phased |
 | `/aso-assets` | Screenshots & IAPs | screenshots, iap |
-| `/aso-manage` | Reviews & legal documents | reviews, legal |
+| `/aso-manage` | Reviews & legal documents | reviews (incl. --sentiment), legal |
 | `/aso-build` | Xcode build & upload | build, archive, upload |
+| `/aso-rank` | Keyword ranking tracker | check, history, report, drops |
+| `/aso-pages` | Custom Product Pages & In-App Events | cpp, event |
 
 ---
 

@@ -597,6 +597,145 @@ class ASCClient:
         }
         return self._request("POST", "customerReviewResponses", data)
 
+    # =========================================================================
+    # Custom Product Pages (CPP)
+    # =========================================================================
+
+    def list_custom_product_pages(self, app_id: str) -> List[Dict[str, Any]]:
+        """List custom product pages for an app."""
+        response = self._request("GET", f"apps/{app_id}/appCustomProductPages")
+        return response.get("data", [])
+
+    def create_custom_product_page(self, app_id: str, name: str) -> Dict[str, Any]:
+        """Create a custom product page.
+
+        The page starts hidden with an empty draft version; add localizations
+        and screenshots to its version, then set visible=True.
+        """
+        data = {
+            "data": {
+                "type": "appCustomProductPages",
+                "attributes": {"name": name},
+                "relationships": {
+                    "app": {"data": {"type": "apps", "id": app_id}}
+                }
+            }
+        }
+        return self._request("POST", "appCustomProductPages", data)
+
+    def get_custom_product_page_versions(self, page_id: str) -> List[Dict[str, Any]]:
+        """List versions of a custom product page."""
+        response = self._request(
+            "GET", f"appCustomProductPages/{page_id}/appCustomProductPageVersions"
+        )
+        return response.get("data", [])
+
+    def update_custom_product_page(
+        self, page_id: str, visible: bool = None, name: str = None
+    ) -> Dict[str, Any]:
+        """Update CPP visibility and/or name."""
+        attributes: Dict[str, Any] = {}
+        if visible is not None:
+            attributes["visible"] = visible
+        if name is not None:
+            attributes["name"] = name
+        data = {
+            "data": {
+                "type": "appCustomProductPages",
+                "id": page_id,
+                "attributes": attributes,
+            }
+        }
+        return self._request("PATCH", f"appCustomProductPages/{page_id}", data)
+
+    def delete_custom_product_page(self, page_id: str) -> None:
+        """Delete a custom product page."""
+        self._request("DELETE", f"appCustomProductPages/{page_id}")
+
+    # =========================================================================
+    # In-App Events
+    # =========================================================================
+
+    def list_app_events(self, app_id: str) -> List[Dict[str, Any]]:
+        """List in-app events for an app."""
+        response = self._request("GET", f"apps/{app_id}/appEvents")
+        return response.get("data", [])
+
+    def create_app_event(
+        self,
+        app_id: str,
+        reference_name: str,
+        badge: str,
+        territory_schedules: List[Dict[str, Any]],
+        deep_link: str = None,
+        primary_locale: str = "en-US",
+        purpose: str = "APPROPRIATE_FOR_ALL_USERS",
+        priority: str = "NORMAL",
+        purchase_requirement: str = "NO_COST_ASSOCIATED",
+    ) -> Dict[str, Any]:
+        """Create an in-app event (draft).
+
+        Args:
+            badge: LIVE_EVENT, CHALLENGE, COMPETITION, NEW_SEASON,
+                   MAJOR_UPDATE, SPECIAL_EVENT, PREMIERE
+            territory_schedules: [{"territories": ["USA"], "publishStart": ISO,
+                                   "eventStart": ISO, "eventEnd": ISO}]
+            priority: HIGH or NORMAL
+        """
+        attributes: Dict[str, Any] = {
+            "referenceName": reference_name,
+            "badge": badge,
+            "territorySchedules": territory_schedules,
+            "primaryLocale": primary_locale,
+            "purpose": purpose,
+            "priority": priority,
+            "purchaseRequirement": purchase_requirement,
+        }
+        if deep_link:
+            attributes["deepLink"] = deep_link
+        data = {
+            "data": {
+                "type": "appEvents",
+                "attributes": attributes,
+                "relationships": {
+                    "app": {"data": {"type": "apps", "id": app_id}}
+                }
+            }
+        }
+        return self._request("POST", "appEvents", data)
+
+    def create_app_event_localization(
+        self,
+        event_id: str,
+        locale: str,
+        name: str,
+        short_description: str,
+        long_description: str,
+    ) -> Dict[str, Any]:
+        """Add a localization to an in-app event.
+
+        Limits: name ≤30, short_description ≤50, long_description ≤120.
+        """
+        data = {
+            "data": {
+                "type": "appEventLocalizations",
+                "attributes": {
+                    "locale": locale,
+                    "name": name,
+                    "shortDescription": short_description,
+                    "longDescription": long_description,
+                },
+                "relationships": {
+                    "appEvent": {"data": {"type": "appEvents", "id": event_id}}
+                }
+            }
+        }
+        return self._request("POST", "appEventLocalizations", data)
+
+    def delete_app_event(self, event_id: str) -> None:
+        """Delete an in-app event (draft/rejected only)."""
+        self._request("DELETE", f"appEvents/{event_id}")
+
 
 class IrisClient:
     """App Store Connect iris API client using web session authentication."""

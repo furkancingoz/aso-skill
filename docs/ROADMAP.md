@@ -29,7 +29,7 @@
 
 ### Kritik Eksikler (P0)
 - [ ] Google Play Console API desteği
-- [ ] Keyword ranking takibi (zaman serisi)
+- [x] Keyword ranking takibi (zaman serisi) → `/aso-rank` (2026-07)
 - [ ] A/B test planlaması
 - [ ] App Store arama sonucu preview
 - [ ] Conversion rate tahmini
@@ -187,8 +187,14 @@ Action Items:
 
 ### P0 - Hemen Yapılabilir
 1. `/aso-watch` (rakip izleme) - Playwright + cron
-2. Review sentiment analysis - Claude native
-3. Keyword ranking tracker - iTunes API + memory
+2. ~~Review sentiment analysis~~ ✅ `/aso-manage reviews --sentiment` (2026-07)
+3. ~~Keyword ranking tracker~~ ✅ `/aso-rank` (2026-07)
+
+### Tamamlananlar (2026-07)
+- ✅ `/aso-rank` — keyword ranking tracker (iTunes API + zaman serisi)
+- ✅ Review sentiment analysis — `/aso-manage reviews --sentiment`
+- ✅ Apple Search Ads entegrasyonu — gerçek keyword volume verisi (`lib/searchads_api.py`)
+- ✅ `/aso-pages` — Custom Product Pages + In-App Events (roadmap dışı ek)
 
 ### P1 - Kısa Vadede
 4. A/B test generator
