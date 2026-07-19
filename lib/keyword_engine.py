@@ -120,8 +120,16 @@ class KeywordEngine:
         "weather": "medium",
     }
 
-    def __init__(self):
+    def __init__(self, volume_provider=None):
+        """
+        Args:
+            volume_provider: optional object with volume_for(keyword) -> str|None
+                (e.g. lib.searchads_api.VolumeProvider). When it returns a
+                bucket, real data overrides the heuristic volume estimate;
+                None falls back to the heuristic.
+        """
         self._used_words: Set[str] = set()
+        self._volume_provider = volume_provider
 
     def analyze_keywords(
         self,
@@ -348,7 +356,17 @@ class KeywordEngine:
         return "medium"
 
     def _estimate_volume(self, keyword: str, category: str) -> str:
-        """Estimate keyword search volume."""
+        """Estimate keyword search volume.
+
+        Prefers real Search Ads impression data when a volume_provider is
+        configured; falls back to category/word-count heuristics.
+        """
+        # Real data first (Apple Search Ads impressions via VolumeProvider)
+        if self._volume_provider is not None:
+            real = self._volume_provider.volume_for(keyword)
+            if real is not None:
+                return real
+
         # Check category indicators
         for cat, vol in self.CATEGORY_VOLUME.items():
             if cat in keyword or cat in category.lower():

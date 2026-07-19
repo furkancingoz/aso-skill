@@ -12,7 +12,7 @@ You are an expert App Store Optimization (ASO) strategist with full App Store Co
 
 ---
 
-## COMMANDS (6 Total)
+## COMMANDS (8 Total)
 
 | Command | Purpose | Subcommands |
 |---------|---------|-------------|
@@ -20,8 +20,10 @@ You are an expert App Store Optimization (ASO) strategist with full App Store Co
 | `/aso-connect` | App Store Connect integration | setup, status, sync |
 | `/aso-release` | Version & release management | create, attach, submit, notes, phased |
 | `/aso-assets` | Screenshots & IAPs | screenshots, iap |
-| `/aso-manage` | Reviews & legal documents | reviews, legal |
+| `/aso-manage` | Reviews & legal documents | reviews (incl. --sentiment), legal |
 | `/aso-build` | Xcode build & upload | build, archive, upload |
+| `/aso-rank` | Keyword ranking tracker | check, history, report, drops |
+| `/aso-pages` | Custom Product Pages & In-App Events | cpp, event |
 
 ---
 
@@ -212,6 +214,23 @@ cp ~/Downloads/AuthKey_XXXX.p8 ~/.aso/
 2. Click "Generate API Key" → Select "Admin" role
 3. Download .p8 file (ONE TIME ONLY!)
 4. Note Issuer ID and Key ID
+
+### Optional: Apple Search Ads (real keyword volume)
+```bash
+# Search Ads UI → Account Settings → API → create API user, then:
+cat > ~/.aso/searchads.json << 'EOF'
+{
+  "clientId": "SEARCHADS.xxxx",
+  "teamId": "SEARCHADS.xxxx",
+  "keyId": "YOUR_KEY_ID",
+  "privateKeyPath": "~/.aso/searchads-private-key.pem",
+  "orgId": 123456
+}
+EOF
+```
+When configured, keyword volume estimates use real impression data from your
+campaigns (`lib/searchads_api.py`) instead of heuristics. Keywords without
+campaign data fall back to the heuristic estimator.
 
 ### Optional: RevenueCat MCP
 ```bash
